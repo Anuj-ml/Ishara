@@ -97,17 +97,27 @@ export function Hero() {
           });
         }
 
-        // Independent slight movement for hands
+        // Distinct waving movement for hands
         if (hands.length) {
-          gsap.to(hands, {
-            y: -4,
-            duration: 3.5,
+          gsap.to("#right-hand", {
+            y: -15,
+            x: 10,
+            rotation: 12,
+            transformOrigin: "bottom right",
+            duration: 2.2,
             repeat: -1,
             yoyo: true,
-            stagger: {
-              each: 0.5,
-              from: "start"
-            },
+            ease: "sine.inOut"
+          });
+          
+          gsap.to("#left-hand", {
+            y: -10,
+            x: -5,
+            rotation: -8,
+            transformOrigin: "bottom left",
+            duration: 2.8,
+            repeat: -1,
+            yoyo: true,
             ease: "sine.inOut"
           });
         }
