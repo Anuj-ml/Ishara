@@ -7,7 +7,7 @@ import { IsharaGraphic } from '../illustrations/IsharaGraphic';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function Hero() {
+export function Hero({ onExplore }) {
   const containerRef = useRef(null);
   
   // Element references for text container
@@ -220,9 +220,16 @@ export function Hero() {
             
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-ishara-indigo hover:bg-ishara-indigo/90" icon={<ArrowRight size={18} />}>
+              <Button 
+                variant="primary" 
+                size="lg" 
+                className="w-full sm:w-auto bg-ishara-indigo hover:bg-ishara-indigo/90 cursor-pointer" 
+                icon={<ArrowRight size={18} />}
+                onClick={onExplore}
+              >
                 Explore Ishara
               </Button>
+
               <Button variant="ghost" size="lg" className="w-full sm:w-auto text-ishara-indigo" icon={<Play size={18} />}>
                 See How It Works
               </Button>

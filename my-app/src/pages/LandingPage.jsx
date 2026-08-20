@@ -7,16 +7,17 @@ import { LearningExperience } from '../components/sections/LearningExperience';
 import { Ecosystem } from '../components/sections/Ecosystem';
 import { FinalCTA } from '../components/sections/FinalCTA';
 
-export default function LandingPage() {
+export default function LandingPage({ onExplore }) {
   return (
     <main>
-      <Hero />
+      <Hero onExplore={onExplore} />
       <Problem />
       <WhatIsIshara />
       <HowItWorks />
       <LearningExperience />
       <Ecosystem />
-      <FinalCTA />
+      <FinalCTA onExplore={onExplore} />
     </main>
   );
 }
+

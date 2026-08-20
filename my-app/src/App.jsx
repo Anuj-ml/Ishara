@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import gsap from 'gsap';
@@ -7,10 +7,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import LandingPage from './pages/LandingPage';
+import Dashboard from './pages/Dashboard';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
+  const [currentView, setCurrentView] = useState('landing');
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -56,11 +58,19 @@ function App() {
         style={{ scaleX }}
       />
       
-      <Navbar />
-      <LandingPage />
-      <Footer />
+      <Navbar onNavigate={(view) => setCurrentView(view)} currentView={currentView} />
+      
+      {currentView === 'landing' ? (
+        <>
+          <LandingPage onExplore={() => setCurrentView('dashboard')} />
+          <Footer />
+        </>
+      ) : (
+        <Dashboard onBackToHome={() => setCurrentView('landing')} />
+      )}
     </div>
   );
 }
 
 export default App;
+

@@ -5,7 +5,7 @@ import { Button } from '../ui/Button';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function FinalCTA() {
+export function FinalCTA({ onExplore }) {
   const containerRef = useRef(null);
   const elementsRef = useRef(null);
 
@@ -58,7 +58,12 @@ export function FinalCTA() {
             From learning to communication, Ishara is designed to make inclusion part of everyday life. Join us in breaking language barriers.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button variant="secondary" size="lg" className="w-full sm:w-auto bg-ishara-surface text-ishara-ink hover:bg-white text-base">
+            <Button 
+              variant="secondary" 
+              size="lg" 
+              className="w-full sm:w-auto bg-ishara-surface text-ishara-ink hover:bg-white text-base cursor-pointer"
+              onClick={onExplore}
+            >
               Explore Ishara
             </Button>
             <Button variant="outline" size="lg" className="w-full sm:w-auto border-white/20 text-white hover:bg-white/10 hover:text-white text-base">
@@ -70,3 +75,4 @@ export function FinalCTA() {
     </section>
   );
 }
+
